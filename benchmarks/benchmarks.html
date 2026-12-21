@@ -37,6 +37,50 @@
             color: var(--accent-deep);
             text-decoration: underline;
         }
+
+        @media (max-width: 720px) {
+            .benchmarks-page .section-header p { font-size: 0.85rem; }
+            .platform-table.benchmarks-table thead { display: none; }
+            .platform-table.benchmarks-table,
+            .platform-table.benchmarks-table tbody,
+            .platform-table.benchmarks-table tr,
+            .platform-table.benchmarks-table td {
+                display: block;
+                width: 100%;
+                min-width: 0;
+            }
+            .platform-table.benchmarks-table tr {
+                margin-bottom: 16px;
+                padding: 4px 0;
+                border-bottom: 1px solid var(--border);
+            }
+            .platform-table.benchmarks-table tr:last-child { border-bottom: none; }
+            .platform-table.benchmarks-table td {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                gap: 16px;
+                padding: 6px 16px;
+                border-bottom: none;
+                text-align: right;
+            }
+            .platform-table.benchmarks-table td::before {
+                content: attr(data-label);
+                flex: 0 0 auto;
+                color: var(--text-muted);
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                text-align: left;
+            }
+            .platform-table.benchmarks-table td:first-child {
+                justify-content: flex-start;
+                padding: 10px 16px;
+                background: var(--surface-alt);
+                margin-bottom: 4px;
+            }
+            .platform-table.benchmarks-table td:first-child::before { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -80,246 +124,246 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
-                            <td>15</td>
-                            <td>191ms</td>
-                            <td>10.5ms</td>
-                            <td>341ms</td>
-                            <td>105ms</td>
-                            <td>209.9MB</td>
-                            <td>234%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td data-label="input">15</td>
+                            <td data-label="time">191ms</td>
+                            <td data-label="stddev">10.5ms</td>
+                            <td data-label="time(user)">341ms</td>
+                            <td data-label="time(sys)">105ms</td>
+                            <td data-label="peak-mem">209.9MB</td>
+                            <td data-label="cpu">234%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
-                            <td>15</td>
-                            <td>119ms</td>
-                            <td>33.8ms</td>
-                            <td>85ms</td>
-                            <td>42ms</td>
-                            <td>135.4MB</td>
-                            <td>107%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td data-label="input">15</td>
+                            <td data-label="time">119ms</td>
+                            <td data-label="stddev">33.8ms</td>
+                            <td data-label="time(user)">85ms</td>
+                            <td data-label="time(sys)">42ms</td>
+                            <td data-label="peak-mem">135.4MB</td>
+                            <td data-label="cpu">107%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
-                            <td>18</td>
-                            <td>647ms</td>
-                            <td>16.3ms</td>
-                            <td>851ms</td>
-                            <td>266ms</td>
-                            <td>1142.3MB</td>
-                            <td>173%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td data-label="input">18</td>
+                            <td data-label="time">647ms</td>
+                            <td data-label="stddev">16.3ms</td>
+                            <td data-label="time(user)">851ms</td>
+                            <td data-label="time(sys)">266ms</td>
+                            <td data-label="peak-mem">1142.3MB</td>
+                            <td data-label="cpu">173%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
-                            <td>18</td>
-                            <td>600ms</td>
-                            <td>6.8ms</td>
-                            <td>586ms</td>
-                            <td>31ms</td>
-                            <td>144.5MB</td>
-                            <td>103%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td data-label="input">18</td>
+                            <td data-label="time">600ms</td>
+                            <td data-label="stddev">6.8ms</td>
+                            <td data-label="time(user)">586ms</td>
+                            <td data-label="time(sys)">31ms</td>
+                            <td data-label="peak-mem">144.5MB</td>
+                            <td data-label="cpu">103%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
-                            <td>100000</td>
-                            <td>367ms</td>
-                            <td>9.5ms</td>
-                            <td>1165ms</td>
-                            <td>124ms</td>
-                            <td>273.9MB</td>
-                            <td>351%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td data-label="input">100000</td>
+                            <td data-label="time">367ms</td>
+                            <td data-label="stddev">9.5ms</td>
+                            <td data-label="time(user)">1165ms</td>
+                            <td data-label="time(sys)">124ms</td>
+                            <td data-label="peak-mem">273.9MB</td>
+                            <td data-label="cpu">351%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
-                            <td>100000</td>
-                            <td>360ms</td>
-                            <td>28.3ms</td>
-                            <td>453ms</td>
-                            <td>55ms</td>
-                            <td>199.1MB</td>
-                            <td>141%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td data-label="input">100000</td>
+                            <td data-label="time">360ms</td>
+                            <td data-label="stddev">28.3ms</td>
+                            <td data-label="time(user)">453ms</td>
+                            <td data-label="time(sys)">55ms</td>
+                            <td data-label="peak-mem">199.1MB</td>
+                            <td data-label="cpu">141%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
-                            <td>250001</td>
-                            <td>647ms</td>
-                            <td>0.8ms</td>
-                            <td>2008ms</td>
-                            <td>185ms</td>
-                            <td>494.3MB</td>
-                            <td>339%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td data-label="input">250001</td>
+                            <td data-label="time">647ms</td>
+                            <td data-label="stddev">0.8ms</td>
+                            <td data-label="time(user)">2008ms</td>
+                            <td data-label="time(sys)">185ms</td>
+                            <td data-label="peak-mem">494.3MB</td>
+                            <td data-label="cpu">339%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
-                            <td>250001</td>
-                            <td>1084ms</td>
-                            <td>7.9ms</td>
-                            <td>1500ms</td>
-                            <td>71ms</td>
-                            <td>254.5MB</td>
-                            <td>145%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td data-label="input">250001</td>
+                            <td data-label="time">1084ms</td>
+                            <td data-label="stddev">7.9ms</td>
+                            <td data-label="time(user)">1500ms</td>
+                            <td data-label="time(sys)">71ms</td>
+                            <td data-label="peak-mem">254.5MB</td>
+                            <td data-label="cpu">145%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
-                            <td>10</td>
-                            <td>439ms</td>
-                            <td>14.0ms</td>
-                            <td>5117ms</td>
-                            <td>90ms</td>
-                            <td>176.6MB</td>
-                            <td>1187%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td data-label="input">10</td>
+                            <td data-label="time">439ms</td>
+                            <td data-label="stddev">14.0ms</td>
+                            <td data-label="time(user)">5117ms</td>
+                            <td data-label="time(sys)">90ms</td>
+                            <td data-label="peak-mem">176.6MB</td>
+                            <td data-label="cpu">1187%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
-                            <td>10</td>
-                            <td>130ms</td>
-                            <td>32.1ms</td>
-                            <td>969ms</td>
-                            <td>40ms</td>
-                            <td>135.8MB</td>
-                            <td>775%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td data-label="input">10</td>
+                            <td data-label="time">130ms</td>
+                            <td data-label="stddev">32.1ms</td>
+                            <td data-label="time(user)">969ms</td>
+                            <td data-label="time(sys)">40ms</td>
+                            <td data-label="peak-mem">135.8MB</td>
+                            <td data-label="cpu">775%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
-                            <td>11</td>
-                            <td>761ms</td>
-                            <td>20.2ms</td>
-                            <td>10115ms</td>
-                            <td>88ms</td>
-                            <td>191.5MB</td>
-                            <td>1340%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td data-label="input">11</td>
+                            <td data-label="time">761ms</td>
+                            <td data-label="stddev">20.2ms</td>
+                            <td data-label="time(user)">10115ms</td>
+                            <td data-label="time(sys)">88ms</td>
+                            <td data-label="peak-mem">191.5MB</td>
+                            <td data-label="cpu">1340%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
-                            <td>11</td>
-                            <td>797ms</td>
-                            <td>1.7ms</td>
-                            <td>11169ms</td>
-                            <td>34ms</td>
-                            <td>135.5MB</td>
-                            <td>1406%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td data-label="input">11</td>
+                            <td data-label="time">797ms</td>
+                            <td data-label="stddev">1.7ms</td>
+                            <td data-label="time(user)">11169ms</td>
+                            <td data-label="time(sys)">34ms</td>
+                            <td data-label="peak-mem">135.5MB</td>
+                            <td data-label="cpu">1406%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
-                            <td>250000</td>
-                            <td>291ms</td>
-                            <td>7.7ms</td>
-                            <td>343ms</td>
-                            <td>62ms</td>
-                            <td>149.6MB</td>
-                            <td>139%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td data-label="input">250000</td>
+                            <td data-label="time">291ms</td>
+                            <td data-label="stddev">7.7ms</td>
+                            <td data-label="time(user)">343ms</td>
+                            <td data-label="time(sys)">62ms</td>
+                            <td data-label="peak-mem">149.6MB</td>
+                            <td data-label="cpu">139%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
-                            <td>250000</td>
-                            <td>252ms</td>
-                            <td>33.4ms</td>
-                            <td>76ms</td>
-                            <td>41ms</td>
-                            <td>134.2MB</td>
-                            <td>46%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td data-label="input">250000</td>
+                            <td data-label="time">252ms</td>
+                            <td data-label="stddev">33.4ms</td>
+                            <td data-label="time(user)">76ms</td>
+                            <td data-label="time(sys)">41ms</td>
+                            <td data-label="peak-mem">134.2MB</td>
+                            <td data-label="cpu">46%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
-                            <td>2500000</td>
-                            <td>2014ms</td>
-                            <td>11.5ms</td>
-                            <td>1062ms</td>
-                            <td>77ms</td>
-                            <td>146.1MB</td>
-                            <td>57%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td data-label="input">2500000</td>
+                            <td data-label="time">2014ms</td>
+                            <td data-label="stddev">11.5ms</td>
+                            <td data-label="time(user)">1062ms</td>
+                            <td data-label="time(sys)">77ms</td>
+                            <td data-label="peak-mem">146.1MB</td>
+                            <td data-label="cpu">57%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
-                            <td>2500000</td>
-                            <td>1964ms</td>
-                            <td>10.2ms</td>
-                            <td>483ms</td>
-                            <td>51ms</td>
-                            <td>136.7MB</td>
-                            <td>27%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td data-label="input">2500000</td>
+                            <td data-label="time">1964ms</td>
+                            <td data-label="stddev">10.2ms</td>
+                            <td data-label="time(user)">483ms</td>
+                            <td data-label="time(sys)">51ms</td>
+                            <td data-label="peak-mem">136.7MB</td>
+                            <td data-label="cpu">27%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
-                            <td>QwQ</td>
-                            <td>101ms</td>
-                            <td>18.0ms</td>
-                            <td>97ms</td>
-                            <td>29ms</td>
-                            <td>63.4MB</td>
-                            <td>125%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
+                            <td data-label="input">QwQ</td>
+                            <td data-label="time">101ms</td>
+                            <td data-label="stddev">18.0ms</td>
+                            <td data-label="time(user)">97ms</td>
+                            <td data-label="time(sys)">29ms</td>
+                            <td data-label="peak-mem">63.4MB</td>
+                            <td data-label="cpu">125%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
-                            <td>QwQ</td>
-                            <td>64ms</td>
-                            <td>35.3ms</td>
-                            <td>35ms</td>
-                            <td>37ms</td>
-                            <td>135.2MB</td>
-                            <td>112%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
+                            <td data-label="input">QwQ</td>
+                            <td data-label="time">64ms</td>
+                            <td data-label="stddev">35.3ms</td>
+                            <td data-label="time(user)">35ms</td>
+                            <td data-label="time(sys)">37ms</td>
+                            <td data-label="peak-mem">135.2MB</td>
+                            <td data-label="cpu">112%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
-                            <td>15</td>
-                            <td>236ms</td>
-                            <td>25.4ms</td>
-                            <td>426ms</td>
-                            <td>110ms</td>
-                            <td>260.2MB</td>
-                            <td>227%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td data-label="input">15</td>
+                            <td data-label="time">236ms</td>
+                            <td data-label="stddev">25.4ms</td>
+                            <td data-label="time(user)">426ms</td>
+                            <td data-label="time(sys)">110ms</td>
+                            <td data-label="peak-mem">260.2MB</td>
+                            <td data-label="cpu">227%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
-                            <td>15</td>
-                            <td>151ms</td>
-                            <td>36.4ms</td>
-                            <td>118ms</td>
-                            <td>36ms</td>
-                            <td>139.7MB</td>
-                            <td>102%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td data-label="input">15</td>
+                            <td data-label="time">151ms</td>
+                            <td data-label="stddev">36.4ms</td>
+                            <td data-label="time(user)">118ms</td>
+                            <td data-label="time(sys)">36ms</td>
+                            <td data-label="peak-mem">139.7MB</td>
+                            <td data-label="cpu">102%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                         <tr>
-                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
-                            <td>17</td>
-                            <td>552ms</td>
-                            <td>16.9ms</td>
-                            <td>827ms</td>
-                            <td>211ms</td>
-                            <td>987.0MB</td>
-                            <td>188%</td>
-                            <td>openjdk 21 (jar)</td>
+                            <td data-label="code"><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td data-label="input">17</td>
+                            <td data-label="time">552ms</td>
+                            <td data-label="stddev">16.9ms</td>
+                            <td data-label="time(user)">827ms</td>
+                            <td data-label="time(sys)">211ms</td>
+                            <td data-label="peak-mem">987.0MB</td>
+                            <td data-label="cpu">188%</td>
+                            <td data-label="compiler/runtime">openjdk 21 (jar)</td>
                         </tr>
                         <tr>
-                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
-                            <td>17</td>
-                            <td>448ms</td>
-                            <td>3.8ms</td>
-                            <td>430ms</td>
-                            <td>35ms</td>
-                            <td>161.9MB</td>
-                            <td>104%</td>
-                            <td>jnative</td>
+                            <td data-label="code"><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td data-label="input">17</td>
+                            <td data-label="time">448ms</td>
+                            <td data-label="stddev">3.8ms</td>
+                            <td data-label="time(user)">430ms</td>
+                            <td data-label="time(sys)">35ms</td>
+                            <td data-label="peak-mem">161.9MB</td>
+                            <td data-label="cpu">104%</td>
+                            <td data-label="compiler/runtime">jnative</td>
                         </tr>
                     </tbody>
                 </table>
