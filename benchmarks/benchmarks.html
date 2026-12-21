@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JNative — Benchmarks</title>
+    <meta name="description" content="JNative benchmark results compared with OpenJDK 21.">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        .benchmarks-page .section-container { max-width: 1200px; }
+        .benchmarks-wrap { overflow-x: visible; }
+        .platform-table.benchmarks-table {
+            min-width: 0;
+            font-size: 0.82rem;
+            table-layout: fixed;
+        }
+        .platform-table.benchmarks-table th,
+        .platform-table.benchmarks-table td {
+            padding: 10px 12px;
+            overflow-wrap: anywhere;
+        }
+        .platform-table.benchmarks-table td:first-child { white-space: normal; }
+        .platform-table.benchmarks-table td code {
+            display: inline;
+            margin: 0;
+            font-size: 0.75rem;
+            white-space: normal;
+        }
+        .platform-table.benchmarks-table td a {
+            color: inherit;
+            text-decoration: none;
+        }
+        .platform-table.benchmarks-table td a:hover {
+            color: var(--accent-deep);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-brand">JNative</a>
+            <div class="nav-links">
+                <a href="../index.html#features">Features</a>
+                <a href="../index.html#usage">Usage</a>
+                <a href="../index.html#platforms">Platforms</a>
+                <a href="../index.html#memory">Memory</a>
+                <a href="benchmarks.html">Benchmarks</a>
+            </div>
+            <a href="https://github.com/kubyk01/jnative" class="nav-github" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </nav>
+
+    <!-- ================= BENCHMARKS ================= -->
+    <section id="benchmarks" class="platforms benchmarks-page">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Benchmarks</h2>
+                <p>Runs per cell: 3, timeout 180s per run.<br>Tech specs: Intel Core i7-11800H 16 cores, 32 GB DDR4</p>
+            </div>
+            <div class="table-wrap benchmarks-wrap">
+                <table class="platform-table benchmarks-table">
+                    <thead>
+                        <tr>
+                            <th>code</th>
+                            <th>input</th>
+                            <th>time</th>
+                            <th>stddev</th>
+                            <th>time(user)</th>
+                            <th>time(sys)</th>
+                            <th>peak-mem</th>
+                            <th>cpu</th>
+                            <th>compiler/runtime</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td>15</td>
+                            <td>191ms</td>
+                            <td>10.5ms</td>
+                            <td>341ms</td>
+                            <td>105ms</td>
+                            <td>209.9MB</td>
+                            <td>234%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td>15</td>
+                            <td>119ms</td>
+                            <td>33.8ms</td>
+                            <td>85ms</td>
+                            <td>42ms</td>
+                            <td>135.4MB</td>
+                            <td>107%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td>18</td>
+                            <td>647ms</td>
+                            <td>16.3ms</td>
+                            <td>851ms</td>
+                            <td>266ms</td>
+                            <td>1142.3MB</td>
+                            <td>173%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/binarytrees.java"><code>binarytrees.java</code></a></td>
+                            <td>18</td>
+                            <td>600ms</td>
+                            <td>6.8ms</td>
+                            <td>586ms</td>
+                            <td>31ms</td>
+                            <td>144.5MB</td>
+                            <td>103%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td>100000</td>
+                            <td>367ms</td>
+                            <td>9.5ms</td>
+                            <td>1165ms</td>
+                            <td>124ms</td>
+                            <td>273.9MB</td>
+                            <td>351%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td>100000</td>
+                            <td>360ms</td>
+                            <td>28.3ms</td>
+                            <td>453ms</td>
+                            <td>55ms</td>
+                            <td>199.1MB</td>
+                            <td>141%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td>250001</td>
+                            <td>647ms</td>
+                            <td>0.8ms</td>
+                            <td>2008ms</td>
+                            <td>185ms</td>
+                            <td>494.3MB</td>
+                            <td>339%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/edigits.java"><code>edigits.java</code></a></td>
+                            <td>250001</td>
+                            <td>1084ms</td>
+                            <td>7.9ms</td>
+                            <td>1500ms</td>
+                            <td>71ms</td>
+                            <td>254.5MB</td>
+                            <td>145%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td>10</td>
+                            <td>439ms</td>
+                            <td>14.0ms</td>
+                            <td>5117ms</td>
+                            <td>90ms</td>
+                            <td>176.6MB</td>
+                            <td>1187%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td>10</td>
+                            <td>130ms</td>
+                            <td>32.1ms</td>
+                            <td>969ms</td>
+                            <td>40ms</td>
+                            <td>135.8MB</td>
+                            <td>775%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td>11</td>
+                            <td>761ms</td>
+                            <td>20.2ms</td>
+                            <td>10115ms</td>
+                            <td>88ms</td>
+                            <td>191.5MB</td>
+                            <td>1340%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fannkuch-redux.java"><code>fannkuch-redux.java</code></a></td>
+                            <td>11</td>
+                            <td>797ms</td>
+                            <td>1.7ms</td>
+                            <td>11169ms</td>
+                            <td>34ms</td>
+                            <td>135.5MB</td>
+                            <td>1406%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td>250000</td>
+                            <td>291ms</td>
+                            <td>7.7ms</td>
+                            <td>343ms</td>
+                            <td>62ms</td>
+                            <td>149.6MB</td>
+                            <td>139%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td>250000</td>
+                            <td>252ms</td>
+                            <td>33.4ms</td>
+                            <td>76ms</td>
+                            <td>41ms</td>
+                            <td>134.2MB</td>
+                            <td>46%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td>2500000</td>
+                            <td>2014ms</td>
+                            <td>11.5ms</td>
+                            <td>1062ms</td>
+                            <td>77ms</td>
+                            <td>146.1MB</td>
+                            <td>57%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/fasta.java"><code>fasta.java</code></a></td>
+                            <td>2500000</td>
+                            <td>1964ms</td>
+                            <td>10.2ms</td>
+                            <td>483ms</td>
+                            <td>51ms</td>
+                            <td>136.7MB</td>
+                            <td>27%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
+                            <td>QwQ</td>
+                            <td>101ms</td>
+                            <td>18.0ms</td>
+                            <td>97ms</td>
+                            <td>29ms</td>
+                            <td>63.4MB</td>
+                            <td>125%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/helloworld.java"><code>helloworld.java</code></a></td>
+                            <td>QwQ</td>
+                            <td>64ms</td>
+                            <td>35.3ms</td>
+                            <td>35ms</td>
+                            <td>37ms</td>
+                            <td>135.2MB</td>
+                            <td>112%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td>15</td>
+                            <td>236ms</td>
+                            <td>25.4ms</td>
+                            <td>426ms</td>
+                            <td>110ms</td>
+                            <td>260.2MB</td>
+                            <td>227%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td>15</td>
+                            <td>151ms</td>
+                            <td>36.4ms</td>
+                            <td>118ms</td>
+                            <td>36ms</td>
+                            <td>139.7MB</td>
+                            <td>102%</td>
+                            <td>jnative</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td>17</td>
+                            <td>552ms</td>
+                            <td>16.9ms</td>
+                            <td>827ms</td>
+                            <td>211ms</td>
+                            <td>987.0MB</td>
+                            <td>188%</td>
+                            <td>openjdk 21 (jar)</td>
+                        </tr>
+                        <tr>
+                            <td><a href="java/merkletrees.java"><code>merkletrees.java</code></a></td>
+                            <td>17</td>
+                            <td>448ms</td>
+                            <td>3.8ms</td>
+                            <td>430ms</td>
+                            <td>35ms</td>
+                            <td>161.9MB</td>
+                            <td>104%</td>
+                            <td>jnative</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-title">JNative</p>
+            <p class="footer-desc">Ahead-of-Time Compiler from JVM Bytecode to Native Executable</p>
+            <p class="footer-note">Experimental software. Use with caution in production.</p>
+            <div class="footer-links">
+                <a href="https://github.com/kubyk01/jnative" target="_blank" rel="noopener">GitHub</a>
+                <a href="../index.html">Documentation</a>
+                <a href="#">Apache 2.0 License</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
